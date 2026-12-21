@@ -1,0 +1,90 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add Application | JobTracker{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Add Job Application</h1>
+        <p>Enter the details of the job you applied for.</p>
+    </div>
+    <a href="/" class="btn btn-secondary">Back to Dashboard</a>
+</div>
+
+<div class="form-container">
+
+    <form action="/add" method="post">
+
+        <div class="form-group">
+            <label>Company Name *</label>
+            <input type="text" name="company" placeholder="e.g. Google" required>
+        </div>
+
+        <div class="form-group">
+            <label>Job Title *</label>
+            <input type="text" name="job_title" placeholder="e.g. Python Developer" required>
+        </div>
+
+        <div class="form-group">
+            <label>Location</label>
+            <input type="text" name="location" placeholder="e.g. Hyderabad">
+        </div>
+
+        <div class="form-group">
+            <label>Job Type</label>
+            <select name="job_type">
+                <option value="">Select Job Type</option>
+                <option value="Full-time">Full-time</option>
+                <option value="Part-time">Part-time</option>
+                <option value="Internship">Internship</option>
+                <option value="Contract">Contract</option>
+                <option value="Remote">Remote</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Salary</label>
+            <input type="text" name="salary" placeholder="e.g. 6 LPA">
+        </div>
+
+        <div class="form-group">
+            <label>Application Date</label>
+            <input type="date" name="application_date">
+        </div>
+
+        <div class="form-group">
+            <label>Interview Date</label>
+            <input type="date" name="interview_date">
+        </div>
+
+        <div class="form-group">
+            <label>Application Status</label>
+            <select name="status">
+                <option value="Applied">Applied</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Interview">Interview</option>
+                <option value="Offer">Offer</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Job Link</label>
+            <input type="url" name="job_link" placeholder="https://example.com/job">
+        </div>
+
+        <div class="form-group">
+            <label>Notes</label>
+            <textarea name="notes" rows="4" placeholder="Add any additional information..."></textarea>
+        </div>
+
+        <button type="submit" class="btn">Save Application</button>
+        <a href="/" class="btn btn-secondary">Cancel</a>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,99 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Application | JobTracker{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Edit Job Application</h1>
+        <p>Update your application information.</p>
+    </div>
+    <a href="/" class="btn btn-secondary">Back to Dashboard</a>
+</div>
+
+<div class="form-container">
+
+    <form action="/edit/{{ job['id'] }}" method="post">
+
+        <div class="form-group">
+            <label>Company Name *</label>
+            <input type="text" name="company"
+                   value="{{ job['company'] }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Job Title *</label>
+            <input type="text" name="job_title"
+                   value="{{ job['job_title'] }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Location</label>
+            <input type="text" name="location"
+                   value="{{ job['location'] or '' }}">
+        </div>
+
+        <div class="form-group">
+            <label>Job Type</label>
+            <select name="job_type">
+                <option value="">Select Job Type</option>
+                {% for item in ['Full-time', 'Part-time', 'Internship', 'Contract', 'Remote'] %}
+                <option value="{{ item }}"
+                    {% if job['job_type'] == item %}selected{% endif %}>
+                    {{ item }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Salary</label>
+            <input type="text" name="salary"
+                   value="{{ job['salary'] or '' }}">
+        </div>
+
+        <div class="form-group">
+            <label>Application Date</label>
+            <input type="date" name="application_date"
+                   value="{{ job['application_date'] or '' }}">
+        </div>
+
+        <div class="form-group">
+            <label>Interview Date</label>
+            <input type="date" name="interview_date"
+                   value="{{ job['interview_date'] or '' }}">
+        </div>
+
+        <div class="form-group">
+            <label>Application Status</label>
+            <select name="status">
+                {% for item in ['Applied', 'Under Review', 'Interview', 'Offer', 'Rejected'] %}
+                <option value="{{ item }}"
+                    {% if job['status'] == item %}selected{% endif %}>
+                    {{ item }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Job Link</label>
+            <input type="url" name="job_link"
+                   value="{{ job['job_link'] or '' }}">
+        </div>
+
+        <div class="form-group">
+            <label>Notes</label>
+            <textarea name="notes" rows="4">{{ job['notes'] or '' }}</textarea>
+        </div>
+
+        <button type="submit" class="btn">Update Application</button>
+        <a href="/" class="btn btn-secondary">Cancel</a>
+
+    </form>
+
+</div>
+
+{% endblock %}
