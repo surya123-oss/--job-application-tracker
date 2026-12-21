@@ -16,7 +16,10 @@ from auth import hash_password, verify_password
 app = FastAPI(title="Job Application Tracker")
 
 # Session configuration
-SECRET_KEY = "replace-this-with-a-long-random-secret-before-deployment"
+SECRET_KEY = os.getenv(
+    "SECRET_KEY",
+    "development-only-secret-key"
+)
 
 app.add_middleware(
     SessionMiddleware,

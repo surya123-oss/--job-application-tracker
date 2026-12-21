@@ -1,7 +1,9 @@
 
 import sqlite3
 
-DATABASE_NAME = "jobs.db"
+import os
+
+DATABASE_NAME = os.getenv("DATABASE_PATH", "jobs.db")
 
 
 def get_connection():
